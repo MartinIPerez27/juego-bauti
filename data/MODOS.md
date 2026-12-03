@@ -66,3 +66,20 @@ Para que sea más fácil o más difícil se cambia el piso de S+ (`elegiuno_piso
 - Equipos de hasta 5 héroes. Se elige MARVEL, DC o LOS DOS antes de empezar. Al encontrar un par la voz dice "¡Bien, NOMBRE! ¡Conseguiste a XXX!".
 - PERSONAJE vs PERSONAJE y ELEGÍ UNO narran lo elegido ("¡Elegiste la FUERZA de HULK!").
 - Las 8 arenas tienen escenas de pantalla completa con animación.
+
+## Cambios de la devolución del 03/12
+**PARES Y BATALLA**
+- *Pares a buscar*: libre, desde 4 hasta la cantidad de personajes de la biblioteca (o del universo elegido).
+- *Cartas por turno*: de 2 a 10 (antes siempre 2).
+- *Puntos para ganar*: reemplaza a las "rondas". Gana quien llega primero a esa cantidad de rondas ganadas. El máximo es el que permiten las cartas: `(pares ÷ 2) ÷ héroes por equipo`. Si se acaban las cartas antes, gana quien más suma.
+- Cada jugador ve abajo sus cartas en abanico y puede tocar el mazo para verlas ordenadas de la más a la menos poderosa. Al terminar los pares las cartas se ordenan solas por NIVEL.
+- Al llevarse un par, las cartas que quedan se acomodan y crecen para llenar el tablero.
+- La narración de la batalla recorre los duelos (el mejor de cada equipo contra el mejor del otro): habilidad, estadística que decide, ventaja de elemento y por qué el total del equipo da el resultado.
+- Las 8 arenas usan fotos reales (Wikimedia Commons / NASA; créditos en `prototipo2/arenas/CREDITOS.md`).
+
+**NIVEL de la carta (reemplaza al promedio).** Las 6 estadísticas se ordenan de mayor a menor y pesan 30 / 22 / 17 / 13 / 10 / 8 %. Así un héroe especialista (por ejemplo, muy rápido) no queda castigado por sus puntos flojos. Las arenas y la batalla siguen usando las estadísticas reales, no el NIVEL. En PERSONAJE vs PERSONAJE, el "promedio" del héroe armado sigue siendo el promedio de sus 6 espacios.
+
+**Nombres de estadísticas:** CEREBRO pasa a INTELIGENCIA y AGUANTE pasa a RESISTENCIA (en todo el juego).
+**PERSONAJE vs PERSONAJE:** rondas libres (1 a 99) y carta más grande.
+**ELEGÍ UNO:** se puede elegir MARVEL, DC o LOS DOS.
+**DRAFT:** cartas más grandes.

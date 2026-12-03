@@ -11,9 +11,11 @@ if [ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
 fi
 yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
 "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+python3 "$ROOT/tools/make_icon.py"   # ícono: apk/icon.png (si no existe, lo dibuja)
 WWW=app/src/main/assets/www
 rm -rf "$WWW" && mkdir -p "$WWW"
 python3 "$ROOT/tools/export_prototype.py" --all --out "$WWW"
+cp -r ../prototipo2/arenas "$WWW/arenas"
 cp -r fonts "$WWW/fonts" && cp fonts.css "$WWW/fonts.css"
 python3 - <<'PY'
 import re

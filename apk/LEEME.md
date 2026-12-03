@@ -13,6 +13,12 @@ bash apk/build.sh
 ```
 Baja el SDK de Android la primera vez, exporta el prototipo con todas las fotos y compila. Resultado en `apk/dist/ChoqueDeHeroes.apk`.
 
+## Ícono
+`apk/icon.png` es el ícono de la app. Para cambiarlo, reemplazá ese archivo por una imagen cuadrada (ideal 1024×1024) y volvé a correr `bash apk/build.sh`. Para volver al dibujo original: `python3 tools/make_icon.py --redraw`.
+
+## Voces
+La app usa el motor de voz de Android (Texto a voz) y lista todas las voces en español que haya instaladas. "VER TODAS" permite escucharlas y elegir. Si no aparece ninguna, instalá voces en Ajustes > Idioma > Salida de texto a voz.
+
 ## Detalles
 - Es una APK de prueba firmada con la clave de depuración. Sirve para instalar a mano; para publicarla en Play Store habría que firmarla con una clave propia.
 - El botón "atrás" abre el "¿SALIR DE LA PARTIDA?" del juego, así no se cierra la app sin querer.
