@@ -893,10 +893,10 @@ const MODES=[
   {k:'draft',t:'DRAFT',img:tileImg('SUPERMAN','FLASH'),ic:'i-swords'},
   {k:'who',t:'¿QUIÉN SOY?',img:tileImg('DOCTOR STRANGE','LOKI'),ic:'i-q'},
   {k:'intruso',t:'EL INTRUSO',img:tileImg('HARLEY QUINN','DEADPOOL'),ic:'i-q'},
-  {k:'mas',t:'¿CUÁL ES MÁS FUERTE?',img:tileImg('HULK','SUPERMAN'),ic:'i-bolt'},
-  {k:'copa',t:'COPA DE HÉROES',img:tileImg('WONDER WOMAN','CAPITAN MARVEL'),ic:'i-trophy'},
-  {k:'dream',t:'EQUIPO DE SUEÑO',img:tileImg('BATMAN','IRON MAN'),ic:'i-user'},
-  {k:'album',t:'ÁLBUM Y SOBRES',img:tileImg('SPIDER-MAN','AQUAMAN'),ic:'i-book'}];
+  {k:'mas',t:'¿CUÁL ES MÁS FUERTE?',img:tileImg('CAPITAN AMERICA','THANOS'),ic:'i-bolt'},
+  {k:'copa',t:'COPA DE HÉROES',img:tileImg('MUJER MARAVILLA','CAPITANA MARVEL'),ic:'i-trophy'},
+  {k:'dream',t:'EQUIPO DE SUEÑO',img:tileImg('IRON MAN','ROBIN'),ic:'i-user'},
+  {k:'album',t:'ÁLBUM Y SOBRES',img:tileImg('WOLVERINE','AQUAMAN'),ic:'i-book'}];
 $('#hub').innerHTML=MODES.map(m=>`<button class="tile ${m.soon?'soon':''}" data-m="${m.k}">${m.img?`<img src="${m.img}" alt="">`:''}<span class="ic">${icon(m.ic)}</span>${m.soon?'<span class="tag">PRONTO</span>':m.k==='album'?'<span class="tag">SOBRES</span>':''}<span class="lb">${m.t}</span></button>`).join('');
 $('#hub').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;const k=t.dataset.m;sfx('tap');
   if(k==='main'||k==='pvp'){S.mode=k;renderSteps();go('config')}
@@ -1366,7 +1366,7 @@ function draftStrip(teams,names){let e=$('#pkstrip');if(!e){e=document.createEle
 /* ===== MODOS NUEVOS (2): ¿QUIÉN SOY?, EL INTRUSO, ¿CUÁL ES MÁS FUERTE?, COPA DE HÉROES, EQUIPO DE SUEÑO, ÁLBUM Y SOBRES ===== */
 const gm=$('#gm'),P2=['BAUTI','PAPÁ'];
 const say=t=>{SKIP=false;return speak(t)};
-const cwFit=(n,gap,hRatio,reserveH,maxW)=>Math.max(80,Math.min(maxW||260,Math.floor((stage.clientWidth-90-(n-1)*gap)/n),Math.floor((stage.clientHeight-reserveH)/hRatio)));
+const cwFit=(n,gap,hRatio,reserveH,maxW)=>Math.max(80,Math.min(maxW||260,Math.floor((stage.clientWidth-130-(n-1)*gap)/n),Math.floor((stage.clientHeight-reserveH)/hRatio)));
 function gmOpen(title,o){o=o||{};go('gm');$('#gmT').textContent=title;gm.innerHTML='';gm.className=o.cls||'';$('#gmhud').innerHTML='';
   $('#gmexit').hidden=!!o.back;$('#gmback').hidden=!o.back}
 function gmHud(names,sc,turn,cn){$('#gmhud').innerHTML=names.map((n,p)=>`<div class="hb ${p?'b':'a'} ${turn===p?'on':''}">${n} <b class="${cn||''}">${sc[p]}</b></div>`).join('')}
@@ -1384,7 +1384,7 @@ function whoClues(c){const el=ELBY[c.el],best=[...STK].sort((a,b)=>c.stats[b]-c.
   if(c.ab)L.push(`MIS HABILIDADES: ${c.ab.replace(/\.$/,'')}.`);L.push(`LO QUE MEJOR SÉ HACER ES ${STPH[best]}.`);return L}
 async function roundWho(i,who){
   const pool=WITHIMG,t=pickOne(pool),same=pool.filter(c=>c.id!==t.id&&c.side===t.side),near=same.filter(c=>c.u===t.u),d=smpFrom(near.length>=2?near:same,2),opts=shuffle([t,...d]),L=whoClues(t);
-  const ph=Math.round(stage.clientHeight*.30),cw=cwFit(3,24,1.5,ph+290,230);
+  const ph=Math.round(stage.clientHeight*.30),cw=cwFit(3,40,1.5,ph+290,230);
   gm.innerHTML=`<div class="qwtop"><div class="qwph" style="height:${ph}px;width:${Math.round(ph*.72)}px"><img src="${t.img}" alt=""></div><div class="qwcl" id="qwcl"></div></div>
     <div class="gmrow" id="gmrow"></div><div class="gmbar"><button class="btn blue" id="qwmore">${icon('i-snd')}OTRA PISTA</button></div>`;
   const row=$('#gmrow'),img=$('.qwph img'),cl=$('#qwcl'),more=$('#qwmore');
@@ -1409,7 +1409,7 @@ function intrusoSet(kind){const W=WITHIMG;
   const e=pickOne(DATA.elements.map(x=>x.k).filter(k=>W.filter(c=>c.el===k).length>=3)),odd=pickOne(W.filter(c=>c.el!==e));
   return{cards:[...smpFrom(W.filter(c=>c.el===e),3),odd],odd,exp:`¡TRES SON DE ${ELBY[e].l} Y ${odd.name} ES DE ${ELBY[odd.el].l}!`}}
 const INTK=['side','uni','side','el','uni','side','el','side'];
-async function roundIntruso(i,who){const s=intrusoSet(INTK[i%INTK.length]),cw=cwFit(4,22,1.5,240,250);
+async function roundIntruso(i,who){const s=intrusoSet(INTK[i%INTK.length]),cw=cwFit(4,38,1.5,240,250);
   gm.innerHTML=`<div class="gmmsg" id="gmmsg">¿CUÁL NO ES COMO LOS OTROS?</div><div class="gmrow" id="gmrow"></div>`;const row=$('#gmrow');
   shuffle(s.cards).forEach(c=>{const b=document.createElement('button');b.className='gop rise';b.dataset.id=c.id;b.setAttribute('aria-label',c.name);b.append(cardEl(c,cw));row.append(b)});
   say(`Te toca, ${P2[who]}. ¿Cuál no es como los otros?`);
@@ -1448,8 +1448,8 @@ async function startCopa(){
   gmOpen('COPA DE HÉROES');gm.innerHTML=`<div class="gmmsg">¿CUÁNTOS HÉROES JUEGAN LA COPA?</div><div class="gmbar" style="gap:30px"><button class="btn blue xl2" data-n="8">8 HÉROES</button><button class="btn red xl2" data-n="16">16 HÉROES</button></div>`;
   say('¿Cuántos héroes juegan la copa? Ocho o dieciséis.');
   const N=await new Promise(r=>{gm.onclick=e=>{const b=e.target.closest('[data-n]');if(b){sfx('go');r(+b.dataset.n)}}});gm.onclick=null;
-  let cur=smpFrom(WITHIMG,N);const cols=N/2,cw=cwFit(cols,10,1.5*2,N===8?330:300,200);
-  gmOpen('COPA DE HÉROES');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="gmrow wrap" id="gmrow" style="max-width:${cols*(cw+22)}px"></div>`;
+  let cur=smpFrom(WITHIMG,N);const cols=N/2,cw=cwFit(cols,28,1.5*2,N===8?330:300,200);
+  gmOpen('COPA DE HÉROES');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="gmrow wrap" id="gmrow" style="max-width:${cols*(cw+28)+6}px"></div>`;
   const row=$('#gmrow'),champ=[null,null];
   cur.forEach(c=>{const b=document.createElement('button');b.className='gop rise';b.dataset.id=c.id;b.setAttribute('aria-label',c.name);b.append(cardEl(c,cw));row.append(b)});
   for(let p=0;p<2;p++){gmMsg(`ELIGE TU CAMPEÓN, <span style="color:${p?'var(--red)':'var(--blue)'}">${P2[p]}</span>`);say(`Elige tu campeón, ${P2[p]}.`);
@@ -1477,8 +1477,8 @@ async function startCopa(){
 /* ---- EQUIPO DE SUEÑO CON PRESUPUESTO ---- */
 async function startDream(){const two=await askWho('¿CON QUIÉN JUGÁS?'),names=two?P2:['BAUTI','MÁQUINA'],TEAM=3,BUD=16,left=[BUD,BUD],teams=[[],[]];
   const ranked=[...WITHIMG].sort((a,b)=>a.pw-b.pw),cost=new Map(ranked.map((c,i)=>[c.id,1+Math.floor(i/ranked.length*10)])),pool=smpFrom(WITHIMG,12).sort((a,b)=>a.pw-b.pw),taken=new Set();
-  const cw=cwFit(6,12,1.5*2+.5,330,190);
-  gmOpen('EQUIPO DE SUEÑO');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="coins" id="coins"></div><div class="gmrow wrap" id="gmrow" style="max-width:${6*(cw+22)}px"></div><div class="dstrip" id="dstrip"></div>`;
+  const cw=cwFit(6,28,1.5*2+.5,330,190);
+  gmOpen('EQUIPO DE SUEÑO');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="coins" id="coins"></div><div class="gmrow wrap" id="gmrow" style="max-width:${6*(cw+28)+6}px"></div><div class="dstrip" id="dstrip"></div>`;
   const row=$('#gmrow');
   pool.forEach(c=>{const b=document.createElement('button');b.className='gop rise';b.dataset.id=c.id;b.setAttribute('aria-label',c.name);b.append(cardEl(c,cw));b.insertAdjacentHTML('beforeend',`<div class="cost">${cost.get(c.id)}</div><div class="tk"></div>`);row.append(b)});
   const strip=()=>{$('#dstrip').innerHTML=[0,1].map(p=>`<div class="ds ${p?'b':'a'}"><b>${names[p]}</b>${teams[p].map(c=>`<i style="background-image:url(${c.img})"></i>`).join('')}</div>`).join('')};
