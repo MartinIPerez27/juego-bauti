@@ -1,0 +1,90 @@
+# Fotos revisadas
+
+Respaldo de las fotos originales: `data/images_orig/`. Foto nueva = otra imagen de las wikis de Marvel/DC (Fandom); alejada = misma foto sobre fondo desenfocado (más cuerpo visible); reencuadre = misma foto movida.
+
+- **ABIN SUR** [C]: nueva foto
+- **ACERTIJO** [A]: nueva foto
+- **ADAM STRANGE** [C]: nueva foto
+- **ADAM WARLOCK** [D]: reencuadre (subida ~7%)
+- **AJAK** [C]: nueva foto
+- **AMAZO** [A]: alejada. Débil: sigue siendo un primer plano (alejada con marco)
+- **ANTI-MONITOR** [A]: alejada. Débil: sigue siendo un primer plano (alejada con marco)
+- **ANTI-VENOM** [A]: alejada. Débil: sigue siendo un primer plano (alejada con marco)
+- **AQUAMAN** [A]: nueva foto
+- **ARCLIGHT** [C]: nueva foto
+- **ARES** [A]: nueva foto
+- **ARKILLO** [A]: nueva foto
+- **ATOM RYAN CHOI** [A]: nueva foto. Débil: aparece otro Atomo al fondo y el título ATOM
+- **ATROCITUS** [B]: nueva foto
+- **AZAZEL** [B]: nueva foto
+- **BATMAN AZRAEL** [B]: nueva foto. Débil: foto de baja resolución (339x500)
+- **BEAST** [B]: nueva foto
+- **BEAST BOY** [A]: alejada. Débil: primer plano alejado con marco
+- **BETA RAY BILL** [A]: nueva foto
+- **BIG MAN** [A]: alejada
+- **BISHOP** [A]: alejada. Débil: sigue siendo un primer plano (alejada con marco)
+- **BLACK FLASH** [C]: nueva foto. Débil: tiene un cartel chico
+- **BLACK HAND** [C]: nueva foto
+- **BLACK MASK** [B]: nueva foto
+- **BLACKOUT** [A]: nueva foto
+- **BRAINIAC** [A]: alejada
+- **BROTHER EYE** [A]: alejada. Débil: ojo/primer plano alejado con marco
+- **BULLSEYE** [A]: nueva foto
+- **CAPITAN AMERICA** [A]: nueva foto
+- **CHAOS KING (AMATSU-MIKABOSHI)** [A]: alejada
+- **DAREDEVIL** [A]: nueva foto
+- **DARKSEID** [A]: nueva foto. Débil: tiene un texto chico "...for Darkseid!" y marco blanco
+- **DEADSHOT** [C]: nueva foto
+- **DOCTOR FATE** [A]: alejada
+- **DOCTOR OCTOPUS** [B]: nueva foto (con fondo desenfocado)
+- **DORMAMMU** [A]: nueva foto
+- **EBONY MAW** [B]: nueva foto
+- **EL AVISPON VERDE** [A]: alejada (recorte sin texto). Débil: solo se ve la cara (no hay otra foto en las wikis; se sacó el texto "THE HORNET IS BACK")
+- **EL BUITRE** [A]: nueva foto
+- **FALCON** [A]: alejada
+- **FIRESTORM** [A]: nueva foto
+- **FLASH REVERSO** [A]: nueva foto
+- **FLECHA VERDE** [A]: nueva foto
+- **FORGE** [A]: alejada
+- **FRENZY** [A]: alejada. Débil: foto angosta y oscura, alejada con marco
+- **FÉNIX** [B]: nueva foto
+- **GAMBITO** [B]: nueva foto
+- **GAMORA REQUIEM** [B]: nueva foto. Débil: es Gamora común (no se encontró la variante Requiem)
+- **GUY GARDNER** [B]: nueva foto
+- **HAL JORDAN (antes LINTERNA VERDE)** [C]: nueva foto
+- **HELA** [A]: nueva foto
+- **IRON MAN** [A]: alejada
+- **IRON MONGER** [A]: alejada
+- **JOHN STEWART** [C]: nueva foto
+- **JOKER** [A]: alejada
+- **JUGGERNAUT** [A]: nueva foto
+- **MAGNETO** [A]: nueva foto. Débil: tiene "Marvel.com" chico al pie
+- **METRON** [A]: nueva foto. Débil: tiene un recuadro de texto al pie
+- **MOLECULE MAN** [A]: nueva foto (con fondo desenfocado). Débil: tiene globos de texto chicos
+- **MR IMMORTAL** [D]: nueva foto. Débil: tiene globos de texto chicos
+- **MYSTERIO** [A]: alejada. Débil: alejada con marco
+- **ONSLAUGHT** [A]: nueva foto
+- **PANTERA NEGRA** [A]: nueva foto. Débil: tiene personajes chicos arriba a la derecha
+- **RED TORNADO** [A]: nueva foto
+- **RHINO** [A]: alejada. Débil: alejada con marco, sin mejor foto
+- **ROGUE** [A]: alejada. Débil: solo cara, alejada con marco
+- **RONIN** [B]: nueva foto (con fondo desenfocado)
+- **SAINT WALKER** [C]: nueva foto (con fondo desenfocado). Débil: render de videojuego, personaje oscuro
+- **SASQUATCH** [A]: nueva foto
+- **SKAAR** [C]: nueva foto
+- **SOMBRERERO LOCO** [C]: nueva foto
+- **SPIDER-GWEN** [A]: alejada
+- **SPIDER-HAM** [A]: nueva foto
+- **TERRAX** [A]: nueva foto
+- **THANOS** [A]: nueva foto
+- **THANOS ASTRAL REGULATOR** [A]: alejada
+- **THOR** [A]: nueva foto
+- **TORMENTA** [A]: nueva foto
+- **TOXIN** [A]: alejada
+- **VENTRILOQUIST** [A]: alejada
+- **WOLVERINE** [A]: alejada
+- **YELLOWJACKET** [B]: nueva foto (con fondo desenfocado). Débil: baja resolución (242x591)
+
+Total: 82 (nueva foto 56, alejada 25, reencuadre 1).
+
+Notas: LINTERNA VERDE ahora es HAL JORDAN (mismo id, slug hal-jordan). AZAEL: se cambiaron BATMAN AZRAEL y AZAZEL. EL AVISPON VERDE (Green Hornet) no está en las wikis de Marvel/DC. Pendientes para revisar a ojo: los marcados como "Débil".
