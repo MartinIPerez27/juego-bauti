@@ -610,6 +610,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .nb{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:8;font-family:var(--display);font-size:26px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:12px;padding:0 12px;white-space:nowrap}.nb.new{background:var(--yellow)}
 .rb2{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:8;font-family:var(--display);font-size:20px;background:var(--c);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:0 10px;white-space:nowrap}
 .gift{display:inline-block;margin-top:14px;background:var(--yellow);color:var(--ink);border:5px solid var(--ink);border-radius:18px;padding:0 22px;font-size:44px;text-shadow:none;animation:pop .5s var(--ease-out) both}
+.hidepw .card .nm b{visibility:hidden}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -874,7 +875,7 @@ function backEl(cw){const e=document.createElement('div');e.className='card back
 /* ===== NAVEGACIÓN ===== */
 let cur='title';
 function go(name){if(name===cur)return;$('#s-'+cur).classList.remove('on');cur=name;$('#s-'+name).classList.add('on');
-  if(name==='hub'&&typeof albTag==='function')albTag();$('#b-snd').style.display=['mem','team','battle','pvp','uno','pick','gm'].includes(name)?'none':'';stopSpeech()}
+  if(name==='hub'){try{albTag()}catch(e){}}$('#b-snd').style.display=['mem','team','battle','pvp','uno','pick','gm'].includes(name)?'none':'';stopSpeech()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx('tap');go(b.dataset.go)}},true);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1400)}
 
@@ -1384,7 +1385,7 @@ function whoClues(c){const el=ELBY[c.el],best=[...STK].sort((a,b)=>c.stats[b]-c.
   if(c.ab)L.push(`MIS HABILIDADES: ${c.ab.replace(/\.$/,'')}.`);L.push(`LO QUE MEJOR SÉ HACER ES ${STPH[best]}.`);return L}
 async function roundWho(i,who){
   const pool=WITHIMG,t=pickOne(pool),same=pool.filter(c=>c.id!==t.id&&c.side===t.side),near=same.filter(c=>c.u===t.u),d=smpFrom(near.length>=2?near:same,2),opts=shuffle([t,...d]),L=whoClues(t);
-  const ph=Math.round(stage.clientHeight*.30),cw=cwFit(3,40,1.5,ph+290,230);
+  const ph=Math.round(stage.clientHeight*.26),cw=cwFit(3,40,1.5,ph+262,330);
   gm.innerHTML=`<div class="qwtop"><div class="qwph" style="height:${ph}px;width:${Math.round(ph*.72)}px"><img src="${t.img}" alt=""></div><div class="qwcl" id="qwcl"></div></div>
     <div class="gmrow" id="gmrow"></div><div class="gmbar"><button class="btn blue" id="qwmore">${icon('i-snd')}OTRA PISTA</button></div>`;
   const row=$('#gmrow'),img=$('.qwph img'),cl=$('#qwcl'),more=$('#qwmore');
@@ -1403,44 +1404,44 @@ const startWho=()=>quizRun('¿QUIÉN SOY?',8,roundWho,startWho,'POCAS PISTAS, MU
 /* ---- EL INTRUSO ---- */
 function intrusoSet(kind){const W=WITHIMG;
   if(kind==='side'){const g=W.filter(c=>c.side==='good'),b=W.filter(c=>c.side==='bad'),f=rnd(2),maj=f?b:g,mn=f?g:b,odd=pickOne(mn);
-    return{cards:[...smpFrom(maj,3),odd],odd,exp:`¡TRES SON ${f?'VILLANOS':'HÉROES'} Y ${odd.name} ES ${f?'HÉROE':'VILLANO'}!`}}
+    return{cards:[...smpFrom(maj,3),odd],odd,q:f?'¿CUÁL ES EL HÉROE?':'¿CUÁL ES EL VILLANO?',exp:`¡TRES SON ${f?'VILLANOS':'HÉROES'} Y ${odd.name} ES ${f?'HÉROE':'VILLANO'}!`}}
   if(kind==='uni'){const f=rnd(2),U=f?'DC':'MARVEL',V=f?'MARVEL':'DC',odd=pickOne(W.filter(c=>c.u===V));
-    return{cards:[...smpFrom(W.filter(c=>c.u===U),3),odd],odd,exp:`¡TRES SON DE ${U} Y ${odd.name} ES DE ${V}!`}}
+    return{cards:[...smpFrom(W.filter(c=>c.u===U),3),odd],odd,q:`¿CUÁL ES DE ${V}?`,exp:`¡TRES SON DE ${U} Y ${odd.name} ES DE ${V}!`}}
   const e=pickOne(DATA.elements.map(x=>x.k).filter(k=>W.filter(c=>c.el===k).length>=3)),odd=pickOne(W.filter(c=>c.el!==e));
-  return{cards:[...smpFrom(W.filter(c=>c.el===e),3),odd],odd,exp:`¡TRES SON DE ${ELBY[e].l} Y ${odd.name} ES DE ${ELBY[odd.el].l}!`}}
+  return{cards:[...smpFrom(W.filter(c=>c.el===e),3),odd],odd,q:`¿CUÁL NO ES DE ${ELBY[e].l}?`,exp:`¡TRES SON DE ${ELBY[e].l} Y ${odd.name} ES DE ${ELBY[odd.el].l}!`}}
 const INTK=['side','uni','side','el','uni','side','el','side'];
-async function roundIntruso(i,who){const s=intrusoSet(INTK[i%INTK.length]),cw=cwFit(4,38,1.5,240,250);
-  gm.innerHTML=`<div class="gmmsg" id="gmmsg">¿CUÁL NO ES COMO LOS OTROS?</div><div class="gmrow" id="gmrow"></div>`;const row=$('#gmrow');
+async function roundIntruso(i,who){const s=intrusoSet(INTK[i%INTK.length]),cw=cwFit(4,34,1.5,240,300);
+  gm.innerHTML=`<div class="gmmsg" id="gmmsg">${s.q}</div><div class="gmrow" id="gmrow"></div>`;const row=$('#gmrow');
   shuffle(s.cards).forEach(c=>{const b=document.createElement('button');b.className='gop rise';b.dataset.id=c.id;b.setAttribute('aria-label',c.name);b.append(cardEl(c,cw));row.append(b)});
-  say(`Te toca, ${P2[who]}. ¿Cuál no es como los otros?`);
+  say(`Te toca, ${P2[who]}. ${s.q.toLowerCase()}`);
   const b=await choose(row),ok=b.dataset.id===s.odd.id;
   $$('.gop',row).forEach(x=>{x.disabled=true;if(x.dataset.id===s.odd.id)x.classList.add('ok');else x.classList.add('dim')});if(!ok)b.classList.add('no');
   sfx(ok?'match':'no');if(ok)confetti(640);gmMsg(s.exp);await say((ok?'¡Muy bien! ':'¡Casi! ')+s.exp.toLowerCase());await sleep(500);return ok?1:0}
 const startIntruso=()=>quizRun('EL INTRUSO',8,roundIntruso,startIntruso,'¡CUÁL NO ES COMO LOS DEMÁS!');
 
 /* ---- ¿CUÁL ES MÁS FUERTE? ---- */
-const MFQ={pw:['¿CUÁL TIENE EL NÚMERO MÁS GRANDE?','#ffd23f'],fuerza:['¿CUÁL ES MÁS FUERTE?',STATC.fuerza],velocidad:['¿CUÁL ES MÁS VELOZ?',STATC.velocidad],inteligencia:['¿CUÁL ES MÁS INTELIGENTE?',STATC.inteligencia],aguante:['¿CUÁL AGUANTA MÁS?',STATC.aguante],combate:['¿CUÁL PELEA MEJOR?',STATC.combate]};
-const MFK=['pw','fuerza','velocidad','pw','inteligencia','aguante','velocidad','fuerza'],MFD=[30,25,20,15,12,10,8,6];
+const MFQ={fuerza:['¿QUIÉN ES MÁS FUERTE?',STATC.fuerza,'MÁS FUERTE'],velocidad:['¿QUIÉN ES MÁS VELOZ?',STATC.velocidad,'MÁS VELOZ'],inteligencia:['¿QUIÉN ES MÁS INTELIGENTE?',STATC.inteligencia,'MÁS INTELIGENTE'],aguante:['¿QUIÉN AGUANTA MÁS?',STATC.aguante,'MÁS RESISTENTE'],combate:['¿QUIÉN PELEA MEJOR?',STATC.combate,'MEJOR PELEADOR']};
+const MFK=['fuerza','velocidad','inteligencia','fuerza','aguante','combate','velocidad','inteligencia'],MFD=[30,25,20,15,12,10,8,6];
 const mfv=(c,k)=>k==='pw'?c.pw:c.stats[k];
-async function roundMas(i,who){const k=MFK[i%MFK.length],[q,col]=MFQ[k];let A,B;
+async function roundMas(i,who){const k=MFK[i%MFK.length],[q,col,adj]=MFQ[k];let A,B;
   for(let n=0;n<400;n++){A=pickOne(WITHIMG);B=pickOne(WITHIMG);const d=Math.abs(mfv(A,k)-mfv(B,k));if(A!==B&&d>=MFD[i%MFD.length]&&d<=MFD[i%MFD.length]+22)break}
-  const cw=cwFit(2,150,1.5+.28,230,300);
-  gm.innerHTML=`<div class="gmmsg" id="gmmsg">${q}</div><div class="gmrow big" id="gmrow"></div>`;const row=$('#gmrow');
+  const cw=cwFit(2,210,1.5+.16,250,420);
+  gm.innerHTML=`<div class="gmmsg" id="gmmsg">${q}</div><div class="gmrow big hidepw" id="gmrow"></div>`;const row=$('#gmrow');
   [A,B].forEach((c,j)=>{const b=document.createElement('button');b.className='gop rise';b.dataset.id=c.id;b.setAttribute('aria-label',c.name);b.append(cardEl(c,cw));
-    b.insertAdjacentHTML('beforeend',`<div class="vb" style="--c:${col};width:${cw}px"><i></i><b></b></div>`);row.append(b);if(!j)row.insertAdjacentHTML('beforeend','<div class="vs3">VS</div>')});
+    b.insertAdjacentHTML('beforeend',`<div class="vb" style="--c:${col};width:${cw}px"><i></i></div>`);row.append(b);if(!j)row.insertAdjacentHTML('beforeend','<div class="vs3">VS</div>')});
   say(`Te toca, ${P2[who]}. ${q.toLowerCase()}`);
   const b=await choose(row),W=mfv(A,k)>mfv(B,k)?A:B,ok=b.dataset.id===W.id;
-  $$('.gop',row).forEach((x,j)=>{const c=[A,B][j],v=mfv(c,k);x.disabled=true;x.classList.add(c===W?'ok':'dim');$('.vb i',x).style.setProperty('--w',v+'%');$('.vb b',x).textContent=v;x.classList.add('rev')});
+  $$('.gop',row).forEach((x,j)=>{const c=[A,B][j],v=mfv(c,k);x.disabled=true;x.classList.add(c===W?'ok':'dim');$('.vb i',x).style.setProperty('--w',v+'%');x.classList.add('rev')});
   if(!ok)b.classList.add('no');sfx(ok?'match':'no');if(ok)confetti(640);
-  await say(`${ok?'¡Muy bien! ':'¡Casi! '}${W.name} tiene ${mfv(W,k)} y ${(W===A?B:A).name} tiene ${mfv(W===A?B:A,k)}.`);await sleep(500);return ok?1:0}
+  await say(`${ok?'¡Muy bien! ':'¡Casi! '}${W.name} es ${adj.toLowerCase()}.`);await sleep(500);return ok?1:0}
 const startMas=()=>quizRun('¿CUÁL ES MÁS FUERTE?',8,roundMas,startMas,'¡COMPARANDO NÚMEROS!');
 
 /* ---- COPA DE HÉROES (eliminación directa; cada uno elige un campeón) ---- */
 const ROUNDNAME={1:'LA FINAL',2:'SEMIFINALES',4:'CUARTOS DE FINAL',8:'OCTAVOS DE FINAL'};
 function simMatch(a,b){curArena=pickArena();const r=evaluate([a],[b]);return r.win===-1?(a.pw>=b.pw?0:1):r.win}
-function cupView(matches,res,champ,names,N){const m=matches.length,cols=Math.min(m,4),rows=Math.ceil(m/cols),gap=34;
-  const cw=Math.max(80,Math.min(210,Math.floor((stage.clientWidth-90-(cols-1)*gap)/(cols*2)-12),Math.floor((stage.clientHeight-250-(rows-1)*16)/rows/1.5)));
-  gm.innerHTML=`<div class="gmmsg" id="gmmsg">${ROUNDNAME[m]||'RONDA'}</div><div class="cup" style="--cols:${cols};--gap:${gap}px"></div>`;
+function cupView(matches,res,champ,names,N){const m=matches.length,cols=m>=8?4:m>=2?2:1,rows=Math.ceil(m/cols),gap=20;
+  const cw=Math.max(80,Math.min(260,Math.floor((stage.clientWidth-130-(cols-1)*gap)/(cols*2)-14),Math.floor((stage.clientHeight-230-(rows-1)*14-rows*22)/rows/1.5)));
+  gm.innerHTML=`<div class="gmmsg" id="gmmsg">${ROUNDNAME[m]||'RONDA'}</div><div class="cup hidepw" style="--cols:${cols};--gap:${gap}px"></div>`;
   matches.forEach((mt,j)=>{const e=document.createElement('div');e.className='mt';e.dataset.j=j;
     mt.forEach((c,s)=>{const w=document.createElement('div');w.className='mc'+(champ[0]===c?' c0':champ[1]===c?' c1':'')+(res[j]!=null?(res[j]===s?' win':' lose'):'');w.append(cardEl(c,cw));if(champ[0]===c||champ[1]===c)w.insertAdjacentHTML('beforeend',`<em>${champ[0]===c?names[0]:names[1]}</em>`);e.append(w)});
     $('.cup').append(e)})}
@@ -1448,8 +1449,8 @@ async function startCopa(){
   gmOpen('COPA DE HÉROES');gm.innerHTML=`<div class="gmmsg">¿CUÁNTOS HÉROES JUEGAN LA COPA?</div><div class="gmbar" style="gap:30px"><button class="btn blue xl2" data-n="8">8 HÉROES</button><button class="btn red xl2" data-n="16">16 HÉROES</button></div>`;
   say('¿Cuántos héroes juegan la copa? Ocho o dieciséis.');
   const N=await new Promise(r=>{gm.onclick=e=>{const b=e.target.closest('[data-n]');if(b){sfx('go');r(+b.dataset.n)}}});gm.onclick=null;
-  let cur=smpFrom(WITHIMG,N);const cols=N/2,cw=cwFit(cols,28,1.5*2,N===8?330:300,200);
-  gmOpen('COPA DE HÉROES');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="gmrow wrap" id="gmrow" style="max-width:${cols*(cw+28)+6}px"></div>`;
+  let cur=smpFrom(WITHIMG,N);const rows=N===8?2:3,cols=Math.ceil(N/rows),cw=Math.max(90,Math.min(260,Math.floor((stage.clientHeight-96-14-92-(rows-1)*8-rows*16)/rows/1.5),Math.floor((stage.clientWidth-130-(cols-1)*12)/cols)-16));
+  gmOpen('COPA DE HÉROES');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="gmrow wrap hidepw" id="gmrow" style="max-width:${cols*(cw+28)+6}px"></div>`;
   const row=$('#gmrow'),champ=[null,null];
   cur.forEach(c=>{const b=document.createElement('button');b.className='gop rise';b.dataset.id=c.id;b.setAttribute('aria-label',c.name);b.append(cardEl(c,cw));row.append(b)});
   for(let p=0;p<2;p++){gmMsg(`ELIGE TU CAMPEÓN, <span style="color:${p?'var(--red)':'var(--blue)'}">${P2[p]}</span>`);say(`Elige tu campeón, ${P2[p]}.`);
@@ -1476,9 +1477,9 @@ async function startCopa(){
 
 /* ---- EQUIPO DE SUEÑO CON PRESUPUESTO ---- */
 async function startDream(){const two=await askWho('¿CON QUIÉN JUGÁS?'),names=two?P2:['BAUTI','MÁQUINA'],TEAM=3,BUD=16,left=[BUD,BUD],teams=[[],[]];
-  const ranked=[...WITHIMG].sort((a,b)=>a.pw-b.pw),cost=new Map(ranked.map((c,i)=>[c.id,1+Math.floor(i/ranked.length*10)])),pool=smpFrom(WITHIMG,12).sort((a,b)=>a.pw-b.pw),taken=new Set();
-  const cw=cwFit(6,28,1.5*2+.5,330,190);
-  gmOpen('EQUIPO DE SUEÑO');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="coins" id="coins"></div><div class="gmrow wrap" id="gmrow" style="max-width:${6*(cw+28)+6}px"></div><div class="dstrip" id="dstrip"></div>`;
+  const ranked=[...WITHIMG].sort((a,b)=>a.pw-b.pw),cost=new Map(ranked.map((c,i)=>[c.id,1+Math.floor(i/ranked.length*10)])),pool=smpFrom(WITHIMG,10).sort((a,b)=>a.pw-b.pw),taken=new Set();
+  const cw=Math.max(90,Math.min(250,Math.floor((stage.clientHeight-96-14-70-34-76-60-24)/2/1.5)-6,Math.floor((stage.clientWidth-130-4*12)/5)-16));
+  gmOpen('EQUIPO DE SUEÑO');gm.innerHTML=`<div class="gmmsg" id="gmmsg"></div><div class="coins" id="coins"></div><div class="gmrow wrap" id="gmrow" style="max-width:${5*(cw+28)+6}px"></div><div class="dstrip" id="dstrip"></div>`;
   const row=$('#gmrow');
   pool.forEach(c=>{const b=document.createElement('button');b.className='gop rise';b.dataset.id=c.id;b.setAttribute('aria-label',c.name);b.append(cardEl(c,cw));b.insertAdjacentHTML('beforeend',`<div class="cost">${cost.get(c.id)}</div><div class="tk"></div>`);row.append(b)});
   const strip=()=>{$('#dstrip').innerHTML=[0,1].map(p=>`<div class="ds ${p?'b':'a'}"><b>${names[p]}</b>${teams[p].map(c=>`<i style="background-image:url(${c.img})"></i>`).join('')}</div>`).join('')};
